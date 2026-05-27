@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "PearlResult": {
+      "title": "Pearl Result",
+      "description": "Final score and analysis for a player",
+      "type": "object",
+      "properties": {
+        "playerName": {
+          "type": "string",
+          "description": "The name entered by the player"
+        },
+        "r1Scores": {
+          "type": "object",
+          "description": "Scores from the first round"
+        },
+        "r2Scores": {
+          "type": "object",
+          "description": "Scores from the second round"
+        },
+        "totalScore1": {
+          "type": "number",
+          "description": "Sum of all score categories in round 1"
+        },
+        "totalScore2": {
+          "type": "number",
+          "description": "Sum of all score categories in round 2"
+        },
+        "correctCount1": {
+          "type": "number",
+          "description": "Estimated number of correct answers in round 1"
+        },
+        "correctCount2": {
+          "type": "number",
+          "description": "Estimated number of correct answers in round 2"
+        },
+        "improvement": {
+          "type": "number",
+          "description": "The score difference between round 2 and round 1"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of when the result was saved"
+        }
+      },
+      "required": [
+        "playerName",
+        "r1Scores",
+        "r2Scores",
+        "totalScore1",
+        "totalScore2",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/results/{resultId}": {
+      "schema": "PearlResult",
+      "description": "Player results for the host leaderboard"
+    }
+  }
+}

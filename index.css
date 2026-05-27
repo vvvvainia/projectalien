@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&family=Zen+Maru+Gothic:wght@400;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Pixelify Sans", "Zen Maru Gothic", sans-serif;
+  --font-sans: "Pixelify Sans", "Zen Maru Gothic", sans-serif;
+  --font-rounded: "Pixelify Sans", "Zen Maru Gothic", sans-serif;
+  --font-display: "Silkscreen", "Press Start 2P", monospace;
+  --font-pixel: "Press Start 2P", monospace;
+  --font-readout: "VT323", monospace;
+  
+  --color-pearl-white: #0a0915;
+  --color-pearl-pink: #12102e;
+  --color-rose-gold: #00ff66;
+  --color-deep-rose: #ff007f;
+  --color-burgundy: #0a0915;
+  
+  --shadow-romcom: 0 0 20px rgba(0, 255, 102, 0.2);
+  --radius-elegant: 1rem;
+}
+
+body {
+  @apply font-sans antialiased text-white bg-[#070612] overflow-x-hidden;
+  image-rendering: pixelated;
+}
+
+/* CRT Scanline Effect disabled for readability */
+
+.pixel-btn-green {
+  image-rendering: pixelated;
+  @apply border-2 border-[#00ff66] bg-[#00ff66]/10 text-[#00ff66] hover:bg-[#00ff66] hover:text-[#070612] transition-all;
+  box-shadow: 4px 4px 0px 0px #00ff66;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.pixel-btn-pink {
+  image-rendering: pixelated;
+  @apply border-2 border-[#ff00a0] bg-[#ff00a0]/10 text-[#ff00a0] hover:bg-[#ff00a0] hover:text-[#070612] transition-all;
+  box-shadow: 4px 4px 0px 0px #ff00a0;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.pixel-btn-cyan {
+  image-rendering: pixelated;
+  @apply border-2 border-[#00f0ff] bg-[#00f0ff]/10 text-[#00f0ff] hover:bg-[#00f0ff] hover:text-[#a0915] transition-all;
+  box-shadow: 4px 4px 0px 0px #00f0ff;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.pixel-card {
+  border: 4px solid #9d4edd;
+  background-color: #12102e;
+  box-shadow: 6px 6px 0px 0px #fa26a0;
+}
+
+.pixel-card-green {
+  border: 4px solid #00ff66;
+  background-color: #0e1e16;
+  box-shadow: 6px 6px 0px 0px #3a0ca3;
+}
+
+/* Retro arcade 3D texts matching reference image but with clean, high-saturation readability */
+.pixel-3d-title-green {
+  color: #00ff66;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  text-shadow: 
+    0px 4px 0px #008f39,
+    0px 0px 10px rgba(0, 255, 102, 0.6);
+}
+
+.pixel-3d-title-pink {
+  color: #ff00a0;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  text-shadow: 
+    0px 5px 0px #990060,
+    0px 0px 12px rgba(255, 0, 160, 0.7);
+}
+
+.pixel-3d-text-yellow {
+  color: #fffb00;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  text-shadow: 
+    0px 4px 0px #b3a000,
+    0px 0px 8px rgba(255, 251, 0, 0.6);
+}
+
+.pixel-arcade-start-btn {
+  image-rendering: pixelated;
+  background-color: #00ff66;
+  color: #070612;
+  border: 3px solid #ffffff;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 0px 5px 0px #058538, 0px 8px 15px rgba(0, 255, 102, 0.4);
+  transition: all 0.1s ease;
+}
+
+.pixel-arcade-start-btn:hover {
+  transform: translateY(2px);
+  box-shadow: 0px 3px 0px #058538, 0px 5px 10px rgba(0, 255, 102, 0.6);
+  background-color: #39ff82;
+}
+
+.pixel-arcade-start-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0px 0px 0px #058538;
+}
+
+.glowing-text-green {
+  text-shadow: 0 0 10px rgba(0, 255, 102, 0.8), 0 0 20px rgba(0, 255, 102, 0.4);
+}
+
+.glowing-text-pink {
+  text-shadow: 0 0 10px rgba(255, 0, 160, 0.8), 0 0 20px rgba(255, 0, 160, 0.4);
+}
+
+.glowing-text-cyan {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.4);
+}
+
+/* Star flicker animation */
+@keyframes pixelFlicker {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-flicker {
+  animation: pixelFlicker 3s infinite ease-in-out;
+}
+
+.CustomScroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.CustomScroll::-webkit-scrollbar-track {
+  background: #0a0915;
+  border-left: 2px solid #00ff66;
+}
+
+.CustomScroll::-webkit-scrollbar-thumb {
+  background: #ff007f;
+  border: 2px solid #0a0915;
+}
